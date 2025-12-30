@@ -20,7 +20,6 @@ public class FileService {
         try (BufferedReader reader = new BufferedReader(new FileReader(backendCrew))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                System.out.println(line);
                 Crew crew = Crew.create(Course.BACKEND, line);
                 crewRepository.save(crew);
             }

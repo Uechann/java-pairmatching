@@ -1,8 +1,8 @@
 package pairmatching.global.util;
 
-import pairmatching.domain.Course;
-import pairmatching.domain.Crew;
-import pairmatching.domain.CrewRepository;
+import pairmatching.domain.model.Course;
+import pairmatching.domain.model.Crew;
+import pairmatching.domain.repository.CrewRepository;
 
 import java.io.*;
 
@@ -33,7 +33,7 @@ public class FileService {
         try (BufferedReader reader = new BufferedReader(new FileReader(frontendCrew))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                Crew crew = Crew.create(Course.BACKEND, line);
+                Crew crew = Crew.create(Course.FRONTEND, line);
                 crewRepository.save(crew);
             }
         } catch (FileNotFoundException e) {

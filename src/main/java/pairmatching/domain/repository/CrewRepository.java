@@ -5,6 +5,8 @@ import pairmatching.domain.model.Crew;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class CrewRepository {
 
@@ -25,5 +27,18 @@ public class CrewRepository {
         }
 
         return crewResult;
+    }
+
+    public List<String> findCrewNamesByCourse(Course course) {
+        return crews.stream()
+                .filter(crew -> crew.getCourse().equals(course))
+                .map(Crew::getName)
+                .collect(Collectors.toList());
+    }
+
+    public Optional<Crew> findByName(String name) {
+        return crews.stream()
+                .filter(crew -> crew.getName().equals(name))
+                .findFirst();
     }
 }

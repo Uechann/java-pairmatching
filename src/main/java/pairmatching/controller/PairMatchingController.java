@@ -7,6 +7,8 @@ import pairmatching.global.util.InitialService;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
 
+import static pairmatching.global.util.Retry.retry;
+
 public class PairMatchingController {
     private final FileService fileService;
     private final InitialService initialService;
@@ -31,24 +33,28 @@ public class PairMatchingController {
         fileService.initialCrew();
         initialService.initialize();
 
-        String type = inputView.inputTypes();
+        while (true) {
+            String type = inputView.inputTypes();
+            if (type.equals("1")) {
+                MatchResult matchResult = retry(() -> {
+                    String matchingCondition = inputView.inputMatchingCondition();
+                    return pairService.matchPair(matchingCondition);
+                });
+                outputView.printMatchResult(matchResult);
+            }
 
-        if (type.equals("1")) {
-            String matchingCondition = inputView.inputMatchingCondition();
-            MatchResult matchResult = pairService.matchPair(matchingCondition);
-            outputView.printMatchResult(matchResult);
+            if (type.equals("2")) {
+                //TODO:
+            }
+
+            if (type.equals("3")) {
+                //TODO
+            }
+
+            if (type.equals("Q")) {
+                break;
+            }
         }
 
-        if (type.equals("2")) {
-
-        }
-
-        if (type.equals("3")) {
-
-        }
-
-        if (type.equals("Q")) {
-
-        }
     }
 }

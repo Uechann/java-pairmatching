@@ -6,10 +6,7 @@ import pairmatching.domain.repository.CrewRepository;
 import pairmatching.domain.repository.MatchRepository;
 import pairmatching.domain.repository.MissionRepository;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static pairmatching.global.exception.ErrorMessage.*;
@@ -48,27 +45,26 @@ public class PairService {
         Mission mission = missionRepository.findByName(missionName)
                 .orElseThrow(() -> new IllegalArgumentException(INVALID_MISSION.getMessage()));
 
-        List<Crew> crews = crewRepository.findByCourse(course);
-        List<Crew> shuffleCrews = Randoms.shuffle(crews);
+        // test 코드에 맞춰서 List<String>으로 이름만 가져와서 순회하고 페어 매칭하기
+        List<String> crewNames = crewRepository.findCrewNamesByCourse(course);
+        List<String> shuffleCrewNames = Randoms.shuffle(crewNames);
 
         MatchResult matchResult = new MatchResult();
-        long crewSize = crews.size();
+        long crewSize = shuffleCrewNames.size();
         for (int i = 0; i < crewSize; i += 2) {
-            List<Crew> pairCrew = new ArrayList<>();
+            List<String> pairCrew = new ArrayList<>();
             PairResult pairResult = new PairResult();
             if (crewSize % 2 == 1 && i == crewSize - 3) {
-                pairCrew.add(shuffleCrews.get(i));
-                pairCrew.add(shuffleCrews.get(i + 1));
-                pairCrew.add(shuffleCrews.get(i + 2));
+                pairCrew.add(shuffleCrewNames.get(i));
+                pairCrew.add(shuffleCrewNames.get(i + 1));
+                pairCrew.add(shuffleCrewNames.get(i + 2));
             } else {
-                pairCrew.add(shuffleCrews.get(i));
-                pairCrew.add(shuffleCrews.get(i + 1));
+                pairCrew.add(shuffleCrewNames.get(i));
+                pairCrew.add(shuffleCrewNames.get(i + 1));
             }
 
-            for (Crew crew : pairCrew) {
-                String name = crew.getName();
-                System.out.println(name);
-                pairResult.addCrew(name);
+            for (String crewName : pairCrew) {
+                pairResult.addCrew(crewName);
             }
             matchResult.addPair(pairResult);
 
